@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gato 4×4 — Inteligencia Artificial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <h1>GATO <span>4×4</span></h1>
+  <p>MINIMAX · ALPHA-BETA PRUNING · HEURÍSTICA ADAPTADA</p>
+</header>
+
+<div class="main-layout">
+
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="card">
+      <h3>Algoritmo IA</h3>
+      <div class="algo-selector">
+        <button class="algo-btn active" id="btn-mm" onclick="setAlgo('minimax')">
+          Minimax <span class="algo-badge">STD</span>
+        </button>
+        <button class="algo-btn" id="btn-ab" onclick="setAlgo('alphabeta')">
+          Alpha-Beta <span class="algo-badge">α-β</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Profundidad</h3>
+      <div class="depth-row">
+        <label>DEPTH</label>
+        <input type="range" id="depth-slider" min="1" max="6" value="4" oninput="updateDepth(this.value)">
+        <span class="depth-val" id="depth-display">4</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Jugar como</h3>
+      <div class="role-selector">
+        <button class="role-btn x-btn active" id="btn-x" onclick="setRole('X')">X</button>
+        <button class="role-btn o-btn"         id="btn-o" onclick="setRole('O')">O</button>
+      </div>
+    </div>
+
+    <button class="side-btn" onclick="newGame()">↺ NUEVA PARTIDA</button>
+    <button class="side-btn reset-btn" onclick="resetScores()">✕ RESETEAR PUNTOS</button>
+  </div>
+
+  <!-- BOARD -->
+  <div class="board-section">
+    <div class="status-bar" id="status">TU TURNO — ELIGE UNA CELDA</div>
+    <div class="board" id="board">
+      <div class="thinking-overlay" id="thinking">CALCULANDO…</div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+
+    <div class="card">
+      <h3>Marcador</h3>
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-label">X</span>
+          <span class="score-val x" id="sc-x">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">EMP</span>
+          <span class="score-val d" id="sc-d">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">O</span>
+          <span class="score-val o" id="sc-o">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card nodes-section">
+      <h3>Nodos Explorados</h3>
+
+      <div class="nodes-row">
+        <span class="nodes-label">MINIMAX</span>
+        <span class="nodes-val" id="nodes-mm">—</span>
+      </div>
+      <div class="nodes-bar-bg">
+        <div class="nodes-bar-fill" id="bar-mm" style="width:0%"></div>
+      </div>
+
+      <div class="nodes-row">
+        <span class="nodes-label">ALPHA-BETA</span>
+        <span class="nodes-val ab" id="nodes-ab">—</span>
+      </div>
+      <div class="nodes-bar-bg">
+        <div class="nodes-bar-fill ab" id="bar-ab" style="width:0%"></div>
+      </div>
+
+      <div class="reduction-row">
+        <span class="reduction-label">REDUCCIÓN α-β</span>
+        <span class="reduction-val" id="reduction">—</span>
+      </div>
+    </div>
+
+    <div class="card heuristic-section">
+      <h3>Heurística — Último Movimiento IA</h3>
+      <div class="h-row">
+        <span class="h-name">Líneas abiertas propias</span>
+        <span class="h-val" id="h-own">—</span>
+      </div>
+      <div class="h-row">
+        <span class="h-name">Bloqueo oponente ×3</span>
+        <span class="h-val" id="h-block">—</span>
+      </div>
+      <div class="h-row">
+        <span class="h-name">Control del centro</span>
+        <span class="h-val" id="h-center">—</span>
+      </div>
+      <div class="h-row">
+        <span class="h-name" style="font-weight:700">Score total</span>
+        <span class="h-val" id="h-total" style="color:#fff">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Historial de Movimientos</h3>
+      <div class="history-list" id="history"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/game.js"></script>
+</body>
+</html>
