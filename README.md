@@ -1,12 +1,4 @@
-# Práctica 3 — Agente Inteligente: Gato 4×4
-
-**Instituto Politécnico Nacional**  
-**Escuela Superior de Cómputo**  
-**Unidad de Aprendizaje:** Inteligencia Artificial  
-**Grupo:** 6CV4  
-**Maestro:** García Floriano Andrés  
-
----
+# Agente Inteligente: Gato 4×4
 
 ## Descripción
 
